@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (iOS Simulator)
+        run: |
+          xcodebuild build \
+            -project Meowboard.xcodeproj \
+            -target Meowboard \
+            -sdk iphonesimulator \
+            CODE_SIGNING_ALLOWED=NO
