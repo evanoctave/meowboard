@@ -17,6 +17,6 @@ jobs:
         run: |
           xcodebuild build \
             -project Meowboard.xcodeproj \
-            -scheme Meowboard \
-            -destination 'generic/platform=iOS Simulator' \
+            -target Meowboard \
+            -sdk iphonesimulator \
             CODE_SIGNING_ALLOWED=NO
